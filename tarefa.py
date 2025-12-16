@@ -20,6 +20,15 @@ class Tarefa:
     def sit_atraso(self):
         return datetime.now() > self.data_venc and self.status == "Pendente"
     
+    # Setter em python (Fins acadêmicos)
+    def edit_titulo(self, titulo):
+        self.titulo = titulo
+    
+    def edit_descricai(self, descricao):
+        self.descricao = descricao
+    
+    def edit_data_venc(self, data):
+        self.data = datetime.strptime(data, "%d/%m/%Y")
 
     # 01. Função escrever tarefa
     def detalhes(self):
