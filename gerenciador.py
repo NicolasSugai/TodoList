@@ -1,5 +1,6 @@
 from tarefa import Tarefa
 from persistencia import carregar_tarefas, salvar_tarefas
+from datetime import datetime
 
 class GerenciadorDeTarefas:
 
@@ -13,27 +14,28 @@ class GerenciadorDeTarefas:
           print(f"Tarefa {titulo} adicionada com sucesso!")
           self.salvar()
 
-    def listar_tarefas(self, status=None)
-          if not self.tarefas:
-                print("Nenhuma tarefa encontrada!")
-                return
-          for i, tarefa in enumerate(self.tarefas):
-                if status is None or tarefa.status == status:
-                      print(f"/nTarefa {i+1}:/n {tarefa.detalhes()}")
-            print(f"Fim da lista de tarefas.")
+    def listar_tarefas(self, status=None):
+        if not self.tarefas:
+            print("Nenhuma tarefa encontrada!")
+            return
+        for i, tarefa in enumerate(self.tarefas):
+            if status is None or tarefa.status == status:
+                print(f"\nTarefa {i+1}:\n{tarefa.detalhes()}")
+        print("Fim da lista de tarefas.")
     
-    def editar_tarefa(self, indice, titulo=None, descricao=None, data_venc=None)
-            if 0 <= indice < len(self.tarefas):
-                tarefa = self.tarefas[indice]
-                if titulo:
-                      tarefa.editar_tarefa(titulo)
-                if descricao:
-                      tarefa.editar_tarefa(descricao)
-                if data_venc:
-                      tarefa.editar_tarefa(data_venc)
-                print(f"Tarefa {indice+1} editada com sucesso!")
-            else:
-                print("Índice inválido.")
+    def editar_tarefa(self, indice, titulo=None, descricao=None, data_venc=None):
+        if 0 <= indice < len(self.tarefas):
+            tarefa = self.tarefas[indice]
+            if titulo:
+                tarefa.titulo = titulo
+            if descricao:
+                tarefa.descricao = descricao
+            if data_venc:
+                tarefa.data_venc = datetime.strptime(data_venc, "%d/%m/%Y")
+            print(f"Tarefa {indice+1} editada com sucesso!")
+            self.salvar()
+        else:
+            print("Índice inválido.")
 
     def remover_tarefa(self, indice):
         if 0 <= indice < len(self.tarefas):
